@@ -5,12 +5,21 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** Shows the app bundled in assets/index.html. No internet permission: everything is on the phone. */
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.IOException;
+
+/**
+ * Shows the app bundled in assets/index.html. Everything is on the phone and works offline.
+ * The internet is used for one thing: opening a recipe link the person pastes in.
+ */
 public class MainActivity extends Activity {
     private WebView web;
 
@@ -34,8 +43,33 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // Only the bundled page ever loads in this WebView (links open in the browser), so only it can call this.
+        web.addJavascriptInterface(new Phone(s.getUserAgentString()), "Phone");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** window.Phone in index.html. The answer goes back through window.gotPage(ok, blocks or reason). */
+    private class Phone {
+        private final String agent;
+
+        Phone(String agent) { this.agent = agent; }
+
+        @JavascriptInterface
+        public void fetch(String url) {
+            new Thread(() -> {
+                String js;
+                try {
+                    js = "true," + new JSONArray(RecipePage.blocks(RecipePage.get(url, agent)));
+                } catch (java.net.UnknownHostException e) {
+                    js = "false,\"offline\"";
+                } catch (IOException | RuntimeException e) {
+                    js = "false," + JSONObject.quote(String.valueOf(e.getMessage()));
+                }
+                final String call = "window.gotPage&&window.gotPage(" + js + ")";
+                runOnUiThread(() -> { if (!isDestroyed()) web.evaluateJavascript(call, null); });
+            }).start();
+        }
     }
 
     @Override
