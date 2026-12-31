@@ -3,7 +3,9 @@ package app.dinnerdial;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -54,6 +56,24 @@ public class MainActivity extends Activity {
         private final String agent;
 
         Phone(String agent) { this.agent = agent; }
+
+        /** Matches the strip behind the clock to the look picked in Settings. */
+        @JavascriptInterface
+        public void bars(String color, boolean darkIcons) {
+            final int c;
+            try {
+                c = Color.parseColor(color);
+            } catch (IllegalArgumentException e) {
+                return;
+            }
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                getWindow().setStatusBarColor(c);
+                View v = getWindow().getDecorView();
+                int f = v.getSystemUiVisibility();
+                v.setSystemUiVisibility(darkIcons ? f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+            });
+        }
 
         @JavascriptInterface
         public void fetch(String url) {

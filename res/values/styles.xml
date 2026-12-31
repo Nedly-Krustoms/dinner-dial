@@ -1,13 +1,13 @@
 <resources>
-    <color name="yellow">#FFCF33</color>
+    <color name="glass">#0D0E10</color>
     <!-- Follows the phone's light or dark setting, which the page picks up too. -->
     <style name="App" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowActionBar">false</item>
-        <item name="android:statusBarColor">@color/yellow</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/glass</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:navigationBarColor">#000000</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:windowBackground">@color/yellow</item>
+        <item name="android:windowBackground">@color/glass</item>
     </style>
 </resources>
