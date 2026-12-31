@@ -6,6 +6,8 @@ You can add your own recipes by typing them, pasting the text, or pasting a link
 
 The Shopping Planner tab turns a week of dinners into one shopping list. Settings has four looks to choose from.
 
-Every push builds it. Open the Actions tab, pick the latest run and download `dinner-dial`. Inside is the APK to install on the phone.
+There is a web version at https://nedly-krustoms.github.io/dinner-dial/. It works in any browser, and offline after the first visit. Prices, plans and recipes stay in the browser they were entered in.
+
+Every push builds the phone app. Open the Actions tab, pick the latest run and download `dinner-dial`. Inside is the APK to install on the phone.
 
 Each build is signed with a temporary debug key, so Android will not install a new build over an old one. Uninstall the old one first, which clears saved prices and your own recipes. In the app, copy a backup from Your recipes first and paste it back after. A permanent signing key would fix that. Keep one out of this public repo.

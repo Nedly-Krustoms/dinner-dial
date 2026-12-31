@@ -161,7 +161,7 @@ const MEALS=[
 [8,1,'Spaghetti in','Add the spaghetti and stir. You want it 2 minutes short of what the box says.','Spaghetti',7],
 [16,1,'Drain','Save a cup of the pasta water first. Then drain and park the spaghetti in the bowl.'],
 [17,4,'Make the sauce','In the same skillet, melt half the butter with plenty of black pepper on medium. Stir in half the saved water. Turn to low, add the spaghetti, parmesan and the rest of the butter, and toss until creamy. Eat right away.']]},
-{id:'tortsoup',n:'Creamy sausage tortellini soup',by:'Dinner then Dessert',u:'https://dinnerthendessert.com/creamy-sausage-tortellini-soup-with-spinach/',h:['Garlic cloves','Chicken broth','Parmesan, grated'],d:['Large pot','Spoon','Cutting board','Knife'],g:{'Cheese tortellini, refrigerated':10,'Italian sausage, ground':1,'Diced tomatoes, 15 oz':1,'Heavy cream':1,'Fresh spinach':5,'Yellow onion':1,'Garlic cloves':3,'Chicken broth':4,'Parmesan, grated':.25,'Salt and pepper':.5},s:[
+{id:'tortsoup',n:'Creamy sausage tortellini soup',by:'Dinner then Dessert',u:'https://dinnerthendessert.com/creamy-sausage-tortellini-soup-with-spinach/',d:['Large pot','Spoon','Cutting board','Knife'],g:{'Cheese tortellini, refrigerated':10,'Italian sausage, ground':1,'Diced tomatoes, 15 oz':1,'Heavy cream':1,'Fresh spinach':5,'Yellow onion':1,'Garlic cloves':3,'Chicken broth':4,'Parmesan, grated':.25,'Salt and pepper':.5},s:[
 [0,3,'Chop the onion','Dice the onion. Mince the garlic, or use a spoonful of garlic paste.'],
 [3,9,'Brown the sausage','Crumble the sausage into the pot on medium-high with the onion. Cook until no pink is left (160°F), then spoon off most of the fat. Stir in the garlic for the last minute.'],
 [12,2,'Broth and tomatoes in','Add the broth and the tomatoes with their juice. Scrape up the brown bits, turn it to high and cover.','Coming to a boil',6],
@@ -378,7 +378,7 @@ MEALS.forEach(prep);
 const HW=['Anything goes','2 or better','3 or better','4 or better','Only the healthiest'];
 
 const KEY='dinner-dial-1';
-let S={hl:1,lv:2,sv:4,sort:'effort',price:{},have:{},got:{},cook:null,pick:'tortsoup',mine:[],draft:null,look:'glass',week:{}};
+let S={hl:1,lv:2,sv:4,sort:'effort',price:{},have:{},got:{},cook:null,pick:null,mine:[],draft:null,look:'glass',week:{}};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const app=document.getElementById('app'),$=q=>app.querySelector(q),say=t=>document.getElementById('live').textContent=t;
@@ -867,6 +867,7 @@ function route(k){const h=location.hash.slice(1),E=h.match(/^edit-(\w+)$/),D=h.m
  if(h=='receipt')receipt();else if(h=='mine')mine();else if(h=='add'||E)form(E?.[1]);else if(h=='plan')plan();else if(h=='look')look();else if(D)day(+D[1]);else if(m)(v=='meal'?meal:cook)(m);else home();
  nav();if(k!==1)scrollTo(0,0)}
 if(!LOOKS[S.look])S.look='glass';if(!S.week||typeof S.week!='object'||Array.isArray(S.week))S.week={};dress();sync();addEventListener('hashchange',route);route();
+if(/\.github\.io$/.test(location.hostname)){for(const [r,h] of [['manifest','manifest.json'],['apple-touch-icon','icon-180.png'],['icon','icon-192.png']])document.head.append(Object.assign(document.createElement('link'),{rel:r,href:h}));navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 }
 </script>
 </body></html>
