@@ -4,7 +4,7 @@ An Android app that picks dinner by how much effort you want to put in. It works
 
 You can add your own recipes by typing them, pasting the text, or pasting a link. Opening a link is the only thing that uses the internet. It reads the recipe data that most recipe sites include in their pages.
 
-A cuisine menu on the front screen narrows the dinners to one kind of food. The Shopping Planner tab turns a week of dinners into one shopping list. Settings has four looks to choose from.
+A cuisine menu on the front screen narrows the dinners to one kind of food. The Shopping Planner tab turns a week of dinners into one shopping list. Settings has four looks to choose from. Sandwich Builder, a button on the front screen, lists sandwiches with its own effort dial, and suggests what to make with leftover meat from dinners you cooked.
 
 There is a web version at https://nedly-krustoms.github.io/dinner-dial/. It works in any browser, and offline after the first visit. Prices, plans and recipes stay in the browser they were entered in.
 
